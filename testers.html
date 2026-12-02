@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Стать тестировщиком — Почта на орбите</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg-top: #121a32;
+        --bg-bottom: #080c1a;
+        --card: #141d34;
+        --line: #303c5f;
+        --text: #eef1ff;
+        --muted: #9da9cc;
+        --lavender: #a7afff;
+        --mint: #99f1d7;
+        --ink: #18213a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 28px 16px 64px;
+        overflow-x: hidden;
+        color: var(--text);
+        font:
+          16px/1.55 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        background:
+          radial-gradient(ellipse 80% 45% at 25% 0%, #2a2d61 0%, transparent 60%),
+          linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+      }
+      main {
+        width: min(100%, 720px);
+        margin: 0 auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 26px;
+      }
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 54px;
+        height: 54px;
+        flex: none;
+        border: 1px solid #3b4770;
+        border-radius: 16px;
+        background: #1b2442;
+        font-size: 26px;
+      }
+      .brand strong {
+        display: block;
+        font-size: 18px;
+        letter-spacing: 0.02em;
+      }
+      .brand small {
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .card {
+        padding: 26px 22px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: rgba(20, 29, 52, 0.94);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+      }
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--lavender);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(26px, 6vw, 38px);
+        line-height: 1.08;
+        overflow-wrap: break-word;
+      }
+      h2 {
+        margin: 30px 0 10px;
+        color: var(--lavender);
+        font-size: 19px;
+      }
+      p {
+        margin: 0 0 12px;
+        color: var(--muted);
+      }
+      a {
+        color: var(--mint);
+      }
+      .lead {
+        color: #cdd5ea;
+        font-size: 17px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 18px;
+        padding: 7px 12px;
+        border: 1px solid #36506a;
+        border-radius: 999px;
+        color: var(--mint);
+        background: #122c35;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .actions {
+        display: grid;
+        gap: 10px;
+        margin: 24px 0 8px;
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        padding: 13px 18px;
+        border: 1px solid transparent;
+        border-radius: 14px;
+        color: var(--ink);
+        background: var(--mint);
+        font: inherit;
+        font-weight: 700;
+        text-align: center;
+        text-decoration: none;
+      }
+      .btn.secondary {
+        color: var(--text);
+        border-color: #3b4770;
+        background: #1b2442;
+      }
+      .btn[hidden] {
+        display: none !important;
+      }
+      .note {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border: 1px dashed #3b4770;
+        border-radius: 12px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      ol.steps {
+        margin: 0;
+        padding-left: 22px;
+      }
+      ol.steps li {
+        margin: 0 0 12px;
+        color: #cdd5ea;
+      }
+      ol.steps strong {
+        color: var(--text);
+      }
+      .checklist {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .checklist li {
+        position: relative;
+        margin: 0 0 10px;
+        padding-left: 26px;
+        color: #cdd5ea;
+      }
+      .checklist li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: var(--mint);
+        font-weight: 700;
+      }
+      .faq {
+        margin-top: 26px;
+      }
+      details {
+        margin: 0 0 8px;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #10182c;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--text);
+        font-weight: 600;
+      }
+      details p {
+        margin: 10px 0 0;
+        font-size: 14px;
+      }
+      footer {
+        margin-top: 24px;
+        color: #7f8caf;
+        font-size: 12px;
+        text-align: center;
+      }
+      footer a {
+        color: #aab4d6;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <div class="mark" aria-hidden="true">✦</div>
+        <div>
+          <strong>Почта на орбите</strong>
+          <small>Orbital Mail · Android</small>
+        </div>
+      </div>
+
+      <section class="card">
+        <p class="eyebrow">Закрытое тестирование</p>
+        <h1>Стань тестировщиком игры</h1>
+        <p class="lead">
+          Помоги выпустить «Почту на орбите» в Google Play. Нужен Android-телефон и Google-аккаунт:
+          установи игру из Play и просто заходи в неё 14 дней.
+        </p>
+        <div class="badge">⏱ 2 минуты на старт · 14 дней участия</div>
+
+        <div class="actions">
+          <a id="group-link" class="btn secondary" href="#" hidden
+            >Вступить в группу тестировщиков</a
+          >
+          <a id="optin-link" class="btn" href="#" target="_blank" rel="noopener">
+            Стать тестером в Google Play
+          </a>
+          <a
+            id="mail-link"
+            class="btn secondary"
+            href="mailto:probuisnes@gmail.com?subject=Хочу стать тестировщиком"
+          >
+            Написать разработчику
+          </a>
+        </div>
+        <p id="join-note" class="note"></p>
+
+        <h2>Порядок действий</h2>
+        <ol class="steps">
+          <li>
+            <strong>Присоединись к группе тестировщиков</strong> (кнопка выше) или напиши
+            разработчику свой Google-email, если группы пока нет.
+          </li>
+          <li>
+            <strong>Открой ссылку на тестирование</strong> в Chrome на Android-телефоне. Войди в тот
+            же Google-аккаунт, который указал(а).
+          </li>
+          <li>
+            Нажми <strong>«Стать тестером» (Become a tester)</strong>. После этого появится кнопка
+            установки из Play Маркета.
+          </li>
+          <li>
+            <strong>Установи игру и заходи в неё 14 дней.</strong> Не удаляй приложение и не выходи
+            из теста до окончания срока.
+          </li>
+        </ol>
+
+        <h2>Что важно</h2>
+        <ul class="checklist">
+          <li>Android 7.0 или новее.</li>
+          <li>
+            Один Google-аккаунт на человека; аккаунт должен совпадать в Play Маркете и на странице
+            теста.
+          </li>
+          <li>Устанавливать нужно именно из Google Play по ссылке, а не из APK-файла.</li>
+          <li>14 дней достаточно просто иногда открывать игру; проходить всё необязательно.</li>
+          <li>
+            Если Play пишет «приложение недоступно», напиши разработчику — проверю, добавлен ли
+            аккаунт.
+          </li>
+        </ul>
+
+        <div class="faq">
+          <h2>Частые вопросы</h2>
+          <details>
+            <summary>Почему игра не ищется в Play Маркете?</summary>
+            <p>
+              Пока идёт закрытый тест, игра не публикуется для всех. Она появляется в Play только
+              после перехода по ссылке приглашения и принятия статуса тестера.
+            </p>
+          </details>
+          <details>
+            <summary>Play пишет «нет интернета» / «недоступно»</summary>
+            <p>
+              Проверь, что на телефоне включён интернет, открыта правильная ссылка и активен тот же
+              Google-аккаунт. В некоторых сетях Play Маркет работает нестабильно — попробуй
+              мобильный интернет или VPN. Если не помогает — напиши разработчику.
+            </p>
+          </details>
+          <details>
+            <summary>Можно установить APK?</summary>
+            <p>
+              Для зачёта закрытого теста нужна установка именно из Google Play. APK подойдёт только
+              для быстрой проверки, но не засчитывается.
+            </p>
+          </details>
+          <details>
+            <summary>Что делать после 14 дней?</summary>
+            <p>
+              Можно оставить игру установленной и ждать выхода в Production, либо удалить — как
+              удобно. Спасибо, что помог(ла) с запуском.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <footer>
+        <a href="/">Политика конфиденциальности</a> ·
+        <a href="/terms.html">Условия использования</a> ·
+        <a href="mailto:probuisnes@gmail.com">probuisnes@gmail.com</a>
+      </footer>
+    </main>
+
+    <script>
+      // Настройка страницы: подставь ссылки один раз.
+      const CONFIG = {
+        // Ссылка на вступление в Google Group, если группа создана.
+        // Например: "https://groups.google.com/g/orbital-mail-testers"
+        groupUrl: 'https://groups.google.com/g/orbital-mail-testers',
+        // Opt-in-ссылка из Play Console → Closed testing → Testers → Copy link.
+        // Если консоль выдала другую ссылку — замени её здесь.
+        optInUrl: 'https://play.google.com/store/apps/details?id=com.orbitalmail.game',
+        // https://play.google.com/apps/testing/com.orbitalmail.game',
+        email: 'probuisnes@gmail.com'
+      };
+
+      const groupLink = document.getElementById('group-link');
+      const optInLink = document.getElementById('optin-link');
+      const mailLink = document.getElementById('mail-link');
+      const joinNote = document.getElementById('join-note');
+
+      if (CONFIG.groupUrl) {
+        groupLink.href = CONFIG.groupUrl;
+        groupLink.target = '_blank';
+        groupLink.rel = 'noopener';
+        groupLink.hidden = false;
+        joinNote.textContent =
+          'Сначала вступи в группу тестировщиков, затем открой ссылку на Google Play и нажми «Стать тестером».';
+      } else {
+        groupLink.hidden = true;
+        joinNote.textContent =
+          'Группа тестировщиков пока не создана: напиши разработчику свой Google-email, чтобы тебя добавили в список. После этого открой ссылку на Google Play.';
+      }
+
+      if (CONFIG.optInUrl) {
+        optInLink.href = CONFIG.optInUrl;
+      } else {
+        optInLink.hidden = true;
+      }
+
+      mailLink.href =
+        'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Хочу стать тестировщиком');
+    </script>
+  </body>
+</html>
